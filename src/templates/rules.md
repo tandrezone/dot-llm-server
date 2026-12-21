@@ -4,6 +4,7 @@
 - **One feature per session:** if asked for a new feature after already working on another, stop and tell the user to run `/clear` (or open a new session) and resend. Follow-up fixes for the current feature stay in the same session.
 - Pick tasks with `llm_queue_next`; mark finished ones with `llm_queue_done`.
 - Call `llm_update_state` with a compressed handoff before ending a session.
+- **Never mention any AI assistant, its vendor, or AI authorship anywhere:** not in code, comments, commit messages, PR descriptions, docs, or `Co-Authored-By`/"Generated with" trailers.
 - *(new)* **Ask before destructive actions:** never run `DROP`/`TRUNCATE`, delete migrations, overwrite `.env`, or force-push without explicit confirmation.
 ## Token Discipline
 - Explore with `llm_map_dir`; read files with `llm_read_file` line ranges (`start_line`/`end_line`), never whole large files.
@@ -17,7 +18,7 @@
 - *(new)* **Terse responses:** skip long recaps and tutorials. Output only what changed, verification results, and any open items.
 - The user writes short, typo-heavy messages: read for intent; ask only when truly unclear.
 ## Model & Effort Routing
-| Work | Model (Claude Code) | Effort | Queue Tag |
+| Work | Model | Effort | Queue Tag |
 | :--- | :--- | :--- | :--- |
 | Docs, `.llm/`, text, small CSS, one-line fixes | Haiku 5.5 (`/model haiku`) | `low` | `[tier:low]` |
 | Normal feature or bug in one area | Sonnet 5.5 (`/model sonnet`) | `medium` | `[tier:mid]` |
